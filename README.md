@@ -1,48 +1,51 @@
-# library-app
+# Library App
 
-This template should help get you started developing with Vue 3 in Vite.
+Веб-приложение для просмотра библиотеки книг с возможностью чтения фрагментов.
 
-## Recommended IDE Setup
+## Стек
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Vue 3** + TypeScript
+- **Pinia** — управление состоянием
+- **Vue Router** — маршрутизация
+- **Vite** — сборка
+- **json-server** — REST API на основе `db.json`
 
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Запуск
 
 ```sh
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+Запустить бэкенд (json-server на порту 3000) и фронтенд одновременно в двух терминалах:
 
 ```sh
+# Терминал 1 — API сервер
+npm run server
+
+# Терминал 2 — фронтенд
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Приложение откроется на [http://localhost:5173](http://localhost:5173)
 
-```sh
-npm run build
+## Скрипты
+
+| Команда | Описание |
+|---------|----------|
+| `npm run dev` | Фронтенд с hot-reload |
+| `npm run server` | json-server API (`db.json`) |
+| `npm run build` | Продакшн-сборка |
+| `npm run lint` | Линтинг (oxlint + eslint) |
+| `npm run format` | Форматирование (prettier) |
+
+## Структура
+
 ```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
+src/
+├── components/     # BookCard, BookReader, SimilarBooks
+├── views/          # BookListView, BookDetailView
+├── stores/         # Pinia store (bookStore)
+├── services/       # bookService — запросы к API
+├── router/         # Vue Router
+└── types/          # TypeScript типы
 ```
